@@ -3,7 +3,7 @@ name: taruvi-refine-providers
 description: >
   Refine.dev frontend work on a Taruvi app: wiring data/storage/app/user
   providers, authProvider, accessControlProvider; Refine hooks against Taruvi
-  (CRUD, useCustom, useCan, useDataGrid, useForm); building list pages,
+  (CRUD, useCustom, useCan, useTable, useForm); building list pages,
   dashboards, KPI cards, file managers, network-backed autocompletes; calling
   Taruvi functions and analytics from the frontend; debugging 401/403, token
   refresh, redirect loops, or permission failures. Triggers: any Refine/React
@@ -66,8 +66,8 @@ Unless the user explicitly scopes down, every frontend deliverable must meet the
 - Backend pagination by default. Default `pageSize` `10`; expose `10` / `20` / `50` / `100`.
 - Server-side search, filter, sort — pushed into provider `filters` / `sorters`, never re-applied to fetched rows in React.
 - Visible search input + relevant filter controls (status, department, date range) — debounce search 300–500ms.
-- One primary search control per page (don't duplicate `DataGrid` quick filter with a separate page search on the same fields).
-- MUI `DataGrid` → use `useDataGrid`. Hand-wiring `useList` + component state is a documented exception, not a default.
+- One primary search control per page (don't duplicate a table's built-in quick filter with a separate page search on the same fields).
+- Tables → use the table hook from the project's Refine UI package, or core `useTable`. Hand-wiring `useList` + component state is a documented exception, not a default.
 
 ### Dashboards / KPIs / charts
 
@@ -79,7 +79,7 @@ Unless the user explicitly scopes down, every frontend deliverable must meet the
 
 ### Network-backed dropdowns
 
-- `Autocomplete` (or equivalent typeahead), not static `Select`.
+- Searchable typeahead, not a static select.
 - Paginated backend queries (default option `pageSize` `10`), debounced search pushed into provider filters. No client-side filtering over a one-shot load.
 
 ### File uploads / attachments
@@ -97,7 +97,7 @@ Unless the user explicitly scopes down, every frontend deliverable must meet the
 
 ### Notifications
 
-Use the wired Refine `notificationProvider` (`useNotification`). Don't add a parallel toast/snackbar system.
+Use the wired Refine `notificationProvider` (`useNotification`). Don't add a parallel toast system.
 
 ## Contract rules (mandatory)
 
