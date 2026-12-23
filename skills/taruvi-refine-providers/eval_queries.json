@@ -3,7 +3,7 @@
   { "query": "I'm getting a 401 right after login and the app keeps bouncing back to /accounts/login/ in a redirect loop", "should_trigger": true },
   { "query": "how do I call the employee-terminate Taruvi function from the frontend using useCustom — I have it registered as an APP-mode function on the backend", "should_trigger": true },
   { "query": "useCan is returning the wrong result for datatable:orders. the /check/resources network payload shows resource.kind 'orders' instead of 'datatable:orders'", "should_trigger": true },
-  { "query": "build a backend-driven employees list page with useDataGrid, server-side search with 300ms debounce, and filter chips for department and status — pageSize 10", "should_trigger": true },
+  { "query": "build a backend-driven employees list page with useTable, server-side search with 300ms debounce, and filter chips for department and status — pageSize 10", "should_trigger": true },
   { "query": "build a dashboard with an Orders-by-Status pie and a Revenue-by-Department bar chart. revenue needs to join orders and departments", "should_trigger": true },
   { "query": "I need a multi-file upload component for the project attachments page that shows per-file progress and warns on overwriting", "should_trigger": true },
   { "query": "the department autocomplete in the employee form is loading all 5000 departments at once and filtering client-side — make it debounced server-side", "should_trigger": true },
